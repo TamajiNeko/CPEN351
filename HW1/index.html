@@ -109,9 +109,12 @@
       --status-absent-text: #fca5a5;
     }
 
+    /* ==========================================================================
+       GLOBAL POLISH & BROWSER SURFACES (Impeccable Craft Standards)
+       ========================================================================== */
     * {
       box-sizing: border-box;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      caret-color: var(--primary);
     }
 
     body {
@@ -123,6 +126,40 @@
       flex-direction: column;
       -webkit-font-smoothing: antialiased;
       line-height: 1.5;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-base);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    /* Text Selection */
+    ::selection {
+      background-color: var(--primary-subtle);
+      color: var(--text-title);
+    }
+
+    /* Tabular Numerals for Numerical Rhythm */
+    .stat-count, #currentClock, .code-pill, td:first-child, td:nth-child(5) {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Accessible Keyboard Focus Rings */
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
     }
 
     /* SVG ICONS BASE */
@@ -429,6 +466,21 @@
       background-color: var(--status-absent-subtle);
       color: var(--status-absent);
       transform: scale(1.05);
+    }
+
+    /* Tactile Micro-Interactions */
+    .btn-emerald:active,
+    .btn-zinc:active,
+    .btn-status-mark:active,
+    .btn-delete:active {
+      transform: scale(0.97);
+    }
+
+    /* Modal Backdrop Polish */
+    .modal-backdrop.show {
+      opacity: 0.65;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
 
     /* Modal Styling */
@@ -1259,6 +1311,19 @@
         `;
         tbody.appendChild(tr);
       });
+
+      if (count === 0) {
+        const emptyTr = document.createElement('tr');
+        emptyTr.innerHTML = `
+          <td colspan="6" class="text-center py-5" style="color: var(--text-muted); font-size: 0.88rem;">
+            <div class="d-flex flex-column align-items-center justify-content-center py-3">
+              <svg class="icon icon-lg mb-2" style="opacity: 0.35;"><use href="#icon-search"/></svg>
+              <span>ไม่พบข้อมูลนักศึกษาที่ตรงกับเงื่อนไขการค้นหาหรือตัวกรอง</span>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(emptyTr);
+      }
     }
 
     /* Update Stat Cards */
