@@ -88,6 +88,7 @@ $totalPages = count($pages);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Workspace Index</title>
+    <link rel="icon" href="<?= htmlspecialchars(($basePath !== '' ? $basePath : '') . '/favicon.ico', ENT_QUOTES, 'UTF-8') ?>">
     <style>
         :root {
             --bg: #ffffff;
