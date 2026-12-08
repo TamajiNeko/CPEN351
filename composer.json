@@ -1,0 +1,7 @@
+{
+    "name": "tamajineko/cpen351",
+    "description": "CPEN351 coursework",
+    "require": {
+        "php": "^8.3"
+    }
+}
