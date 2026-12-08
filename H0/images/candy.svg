@@ -1,6 +1,0 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240">
-  <rect width="400" height="240" fill="#FCE7F3"/>
-  <circle cx="200" cy="105" r="48" fill="#ffffff" fill-opacity="0.7"/>
-  <text x="200" y="122" font-size="48" text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, sans-serif">🍫</text>
-  <text x="200" y="190" font-size="16" font-weight="600" fill="#9D174D" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Candy</text>
-</svg>
